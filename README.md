@@ -1,3 +1,10 @@
+# PKCERT WhatsApp Web & Browser Session Hijacking Detection Rule
+
+A Sigma detection rule built in response to Pakistan National CERT (**PKCERT**) 2026 advisories highlighting Windows endpoint malware and WhatsApp Web/Desktop session hijacking threats.
+
+## Detection Rule (`whatsapp_suspicious_child_process.yml`)
+
+```yaml
 title: Suspicious Child Process Spawned by WhatsApp Desktop or Browser
 id: 7a3f9b21-4c8e-4d1a-9f6b-2e5d8c1a9042
 status: experimental
@@ -32,3 +39,10 @@ detection:
 falsepositives:
   - Certain enterprise browser management extensions or legitimate IT troubleshooting scripts (tune by ParentCommandLine or specific internal tool paths).
 level: high
+```
+
+## Usage
+This rule can be converted to **Splunk**, **Elastic (KQL)**, or **Microsoft Sentinel** queries using `sigma-cli` or [uncoder.io](https://uncoder.io/).
+
+## Reference
+* [PKCERT Advisory 22/2026](https://pkcert.gov.pk/advisory/26/22.pdf)
